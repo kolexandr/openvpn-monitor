@@ -22,16 +22,17 @@ local function execute_command(path, command, parse_response)
         return nil, err
     end
 
-    local success, result, parse_err = pcall(parse_response, sock)
+    -- success, result, parse_err
+    local success = pcall(parse_response, sock)
 
     sock:close()
 
     if not success then
-        
-        return nil, result
+        -- result
+        return nil
     end
 
-    return result, parse_err
+    -- return result, parse_err
 end
 
 function Management.get_status(path)
