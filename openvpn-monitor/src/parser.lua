@@ -1,4 +1,3 @@
-local json = require("luci.jsonc")
 local Parser = {}
 
 local function split_fields(line)
@@ -11,6 +10,7 @@ local function split_fields(line)
     return fields
 end
 
+-- Write better error handling
 function Parser.parse_status(socket)
     -- might exceed 4096 bytes
     local response = ''
@@ -23,6 +23,7 @@ function Parser.parse_status(socket)
 
         response = response .. chunk
 
+        -- too strict
         if response:find("\nEND\r\n") then
             break
         end
@@ -45,12 +46,11 @@ function Parser.parse_status(socket)
         end
     end
 
-    -- maybe separate file for json stringify
-    local result = json.stringify(clients)
-    print(result)
-    -- return clients
+    -- print(result)
+    return clients
 end
 
+-- Write better error handling
 function Parser.parse_command(socket)
     print("Parsed command")
     local response = ""
@@ -65,43 +65,14 @@ function Parser.parse_command(socket)
 
         for line in response:gmatch("[^\r\n]+") do
             if line:match("^SUCCESS:") then
-                print("true")
-                return true, line
+                -- print("true")
+                return true
             elseif line:match("^ERROR:") then
-                print("false")
-                return false, line
+                -- print(false)
+                return false
             end
         end
     end
-
-    if response:find("\nSUCCESS:") then
-        print("success")
-    elseif response:find("\nERROR:") then
-        print("error")
-    end
-    -- local chunk = socket:read(4096)
-    -- print(chunk)
-    -- local response = ""
-
-    -- while true do
-    --     local chunk, err = socket:read(4096)
-
-    --     if not chunk or chunk == "" then
-    --         return nil, err
-    --     end
-
-    --     response = response .. chunk
-
-    --     for line in response:gmatch("([^\r\n]+)\n") do
-    --         if line:match("^SUCCESS:") then
-    --             print(response)
-    --             return true, line
-    --         elseif line:match("^ERROR:") then
-    --             print(response)
-    --             return nil, line
-    --         end
-    --     end
-    -- end
 end
 
 return Parser

@@ -1,5 +1,5 @@
 local nixio = require("nixio")
-local parser = require("openvpn-monitor.src.status_parser")
+local parser = require("openvpn-monitor.parser")
 
 local Management = {}
 
@@ -13,17 +13,19 @@ local function execute_command(path, command, parse_response)
     local status, err = sock:connect(path)
 
     if not status then
+        sock:close()
         return nil, err
     end
 
     local written, err = sock:write(command .. "\n")
 
     if not written then
+        sock:close()
         return nil, err
     end
 
     -- success, result, parse_err
-    local success = pcall(parse_response, sock)
+    local success, result = pcall(parse_response, sock)
 
     sock:close()
 
@@ -32,7 +34,7 @@ local function execute_command(path, command, parse_response)
         return nil
     end
 
-    -- return result, parse_err
+    return result
 end
 
 function Management.get_status(path)
@@ -41,7 +43,7 @@ end
 
 -- Check if kick is successful and then print
 function Management.kick(path, client)
-    if type(client) ~= "string" or client == '' then
+    if type(client) ~= "string" or client == "" or client:find("[%c]") then
         return nil, "Invalid client"
     end
 

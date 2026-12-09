@@ -1,17 +1,23 @@
+#!/usr/bin/lua
+
 local uloop = require("uloop")
 
 local ubus = require("ubus")
 
-local management = require("openvpn-monitor.src.management")
+local management = require("openvpn-monitor.management")
 
--- local server_manager = require("openvpn-monitor.src.server_manager")
+uloop.init()
 
--- local con = assert(ubus.connect(), "Failed to connect to ubus")
+local server_manager = require("openvpn-monitor.server_manager")
 
-management.get_status("/var/run/openvpn.inst1.sock")
+local conn = assert(ubus.connect(), "Failed to connect to ubus")
 
-management.kick("/var/run/openvpn.inst1.sock", "client1")
+server_manager.init(conn, arg[1], arg[2])
 
--- uloop.run()
+-- management.get_status("/var/run/openvpn.inst1.sock")
 
--- con:close()
+-- management.kick("/var/run/openvpn.inst1.sock", "client1")
+
+uloop.run()
+
+conn:close()
