@@ -1,0 +1,15 @@
+{
+  "services/openvpn_monitor": {
+    "description": "OpenVPN Monitor permissions",
+    "read": {
+      "api": [
+        "/openvpn_monitor_f/*"
+      ]
+    },
+    "write": {
+      "api": [
+        "/openvpn_monitor/*"
+      ]
+    }
+  }
+}

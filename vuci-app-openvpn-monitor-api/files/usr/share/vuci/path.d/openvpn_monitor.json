@@ -1,0 +1,3 @@
+[
+    { "/openvpn_monitor_f/{service_group}/{sid}": "services/openvpn_monitor_function" }
+]
