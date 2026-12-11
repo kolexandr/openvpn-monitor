@@ -12,29 +12,30 @@ end
 
 -- Write better error handling
 function Parser.parse_status(socket)
-    -- might exceed 4096 bytes
     local response = ''
     local clients = {}
     while true do
         local chunk = socket:read(4096)
         if not chunk or chunk == '' then
-            return nil
+            return nil, "Chunk is empty"
         end
 
         response = response .. chunk
 
-        -- too strict
         if response:find("\nEND\r\n") then
             break
         end
     end
 
     if not response then
-        return nil
+        return nil, "Failed to recognize any text"
     end
 
     for line in response:gmatch("[^\r\n]+") do
         local fields = split_fields(line)
+        if not fields then
+            return nil, "Failed to split fields"
+        end 
         if fields[1] == "CLIENT_LIST" then
             table.insert(clients, {
                 client_name = fields[2],
@@ -46,7 +47,6 @@ function Parser.parse_status(socket)
         end
     end
 
-    -- print(result)
     return clients
 end
 
@@ -65,11 +65,9 @@ function Parser.parse_command(socket)
 
         for line in response:gmatch("[^\r\n]+") do
             if line:match("^SUCCESS:") then
-                -- print("true")
-                return true
+                return true, "Successfully executed command"
             elseif line:match("^ERROR:") then
-                -- print(false)
-                return false
+                return false, "Failed to execute command"
             end
         end
     end

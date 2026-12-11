@@ -1,5 +1,4 @@
 local ubus = require("ubus")
-local uci = require("uci")
 local management = require("openvpn-monitor.management")
 
 local Server_manager = {}
@@ -12,26 +11,19 @@ function Server_manager.init(conn, server_name, socket_name)
     if not server_name:match("^[%w_-]+$") or type(server_name) ~= "string" then
         error("Invalid server name")
     end
-    
-    local path = socket_name:match("^(%S+)%s+unix%s*$")
-    
-    if not path then
-        error("Invalid management socket")
-    end
 
     local object_name = "openvpn." .. server_name
-
-    -- conn:subscribe(object, callback)
 
     conn:add({
         [object_name] = {
             info = {
                 function (req, msg)
-                    local clients = management.get_status(path)
+                    local clients, err_message = management.get_status(socket_name)
 
                     if not clients then
                         conn:reply(req, {
-                            result = "false"
+                            result = "false",
+                            message = err_message
                         })
                         return
                     end
@@ -52,11 +44,12 @@ function Server_manager.init(conn, server_name, socket_name)
                         return
                     end
 
-                    local response = management.kick(path, msg.name)
+                    local response, err_message = management.kick(socket_name, msg.name)
 
                     if not response then
                         conn:reply(req, {
-                            result = "false"
+                            result = "false",
+                            message = err_message
                         })
                         return
                     end
