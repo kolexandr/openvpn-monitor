@@ -3,12 +3,12 @@
     "description": "OpenVPN Monitor permissions",
     "read": {
       "api": [
-        "/openvpn_monitor_f/*"
+        "/vpnmonitor/*"
       ]
     },
     "write": {
       "api": [
-        "/openvpn_monitor/*"
+        "/vpnmonitor/*"
       ]
     }
   }

@@ -5,13 +5,18 @@ local management = require("openvpn-monitor.management")
 local Server_manager = {}
 
 function Server_manager.init(conn, server_name, socket_name)
-    -- local server_name = arg[1]
-    -- local socket_name = arg[2]
-    local path = socket_name:match("^(%S+)%s+unix%s*$")
-    print(path)
+    if not socket_name or type(socket_name) ~= "string" then
+        error("Failed to provide socket name")
+    end
 
-    if not server_name then
-        error("Server name is required")
+    if not server_name:match("^[%w_-]+$") or type(server_name) ~= "string" then
+        error("Invalid server name")
+    end
+    
+    local path = socket_name:match("^(%S+)%s+unix%s*$")
+    
+    if not path then
+        error("Invalid management socket")
     end
 
     local object_name = "openvpn." .. server_name
@@ -53,6 +58,7 @@ function Server_manager.init(conn, server_name, socket_name)
                         conn:reply(req, {
                             result = "false"
                         })
+                        return
                     end
 
                     conn:reply(req, {
