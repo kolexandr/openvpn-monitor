@@ -28,9 +28,8 @@ local function execute_command(path, command, parse_response)
 
     sock:close()
 
-    if not success then
-        -- result
-        return nil, result
+    if not success or not result then
+        return nil, parse_err
     end
 
     return result, parse_err
@@ -40,10 +39,9 @@ function Management.get_status(path)
     return execute_command(path, "status 3", parser.parse_status)
 end
 
--- Check if kick is successful and then print
 function Management.kick(path, client)
-    if type(client) ~= "string" or client == "" or client:find("[%c]") then
-        return nil, "Invalid client"
+    if type(client) ~= "string" or #client == 0 or #client > 100 or not client:match("^[%w_.-]+$") then
+        return nil, "Invalid client name"
     end
 
     return execute_command(path, "kill " .. client, parser.parse_command)

@@ -31,7 +31,6 @@ define Package/openvpn-monitor/install
 	$(INSTALL_DATA) ./src/management.lua $(1)/usr/lib/lua/openvpn-monitor/
 	$(INSTALL_DATA) ./src/server_manager.lua $(1)/usr/lib/lua/openvpn-monitor/
 	$(INSTALL_DATA) ./src/parser.lua $(1)/usr/lib/lua/openvpn-monitor/
-	$(INSTALL_DATA) ./src/ubus_api.lua $(1)/usr/lib/lua/openvpn-monitor/
 
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/openvpn-monitor.init $(1)/etc/init.d/openvpn-monitor

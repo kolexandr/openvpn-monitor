@@ -22,7 +22,7 @@ function Server_manager.init(conn, server_name, socket_name)
 
                     if not clients then
                         conn:reply(req, {
-                            result = "false",
+                            result = false,
                             message = err_message
                         })
                         return
@@ -39,7 +39,7 @@ function Server_manager.init(conn, server_name, socket_name)
                 function (req, msg)
                     if type(msg.name) ~= "string" or msg.name == '' then
                         conn:reply(req, {
-                            result = "false"
+                            result = false
                         })
                         return
                     end
@@ -48,7 +48,7 @@ function Server_manager.init(conn, server_name, socket_name)
 
                     if not response then
                         conn:reply(req, {
-                            result = "false",
+                            result = false,
                             message = err_message
                         })
                         return

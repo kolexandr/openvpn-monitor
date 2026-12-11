@@ -8,6 +8,7 @@ uloop.init()
 
 local server_manager = require("openvpn-monitor.server_manager")
 
+
 local conn = assert(ubus.connect(), "Failed to connect to ubus")
 
 server_manager.init(conn, arg[1], arg[2])

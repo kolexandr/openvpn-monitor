@@ -10,7 +10,6 @@ local function split_fields(line)
     return fields
 end
 
--- Write better error handling
 function Parser.parse_status(socket)
     local response = ''
     local clients = {}
@@ -30,12 +29,12 @@ function Parser.parse_status(socket)
     if not response then
         return nil, "Failed to recognize any text"
     end
-
+    
     for line in response:gmatch("[^\r\n]+") do
         local fields = split_fields(line)
         if not fields then
             return nil, "Failed to split fields"
-        end 
+        end
         if fields[1] == "CLIENT_LIST" then
             table.insert(clients, {
                 client_name = fields[2],
@@ -50,7 +49,6 @@ function Parser.parse_status(socket)
     return clients
 end
 
--- Write better error handling
 function Parser.parse_command(socket)
     print("Parsed command")
     local response = ""

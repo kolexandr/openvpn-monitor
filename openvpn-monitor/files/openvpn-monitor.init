@@ -8,36 +8,43 @@ PROG=/usr/bin/openvpn-monitor
 NEEDS_RELOAD=0
 
 configure_instance(){
-    local name="$1"
+    local instance="$1"
+    local name
     local enabled
     local mode
     local management
 
-    config_get_bool enabled  "$name" enable 0
-    config_get mode "$name" mode
-    config_get management "$name" management
+    config_get_bool enabled  "$instance" enable 0
+    config_get mode "$instance" mode
+    config_get management "$instance" management
+    config_get name "$instance" name
+
+    [ -n "$name" ] || return 0
 
     [ "$enabled" -eq 1 ] || return 0
 
     [ "$mode" = "server" ] || return 0
 
     if [ -z "$management" ]; then
-        management="/var/run/openvpn-${name}.sock unix"
-        uci set "openvpn.${name}.management=${management}"
+        management="/var/run/openvpn-${instance}.sock unix"
+        uci set "openvpn.${instance}.management=${management}"
         NEEDS_RELOAD=1
     fi
 }
 
 start_instance(){
-    local name="$1"
+    local instance="$1"
+    local name
     local enabled
     local mode
     local management
 
-# Maybe change name instead of instance name
-    config_get_bool enabled  "$name" enable 0
-    config_get mode "$name" mode
-    config_get management "$name" management
+    config_get_bool enabled  "$instance" enable 0
+    config_get mode "$instance" mode
+    config_get management "$instance" management
+    config_get name "$instance" name
+
+    [ -n "$name" ] || return 0
 
     [ "$enabled" -eq 1 ] || return 0
 
