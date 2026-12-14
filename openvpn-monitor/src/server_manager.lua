@@ -37,14 +37,14 @@ function Server_manager.init(conn, server_name, socket_name)
             },
             kick = {
                 function (req, msg)
-                    if type(msg.name) ~= "string" or msg.name == '' then
+                    if type(msg.client) ~= "string" or msg.client == '' then
                         conn:reply(req, {
                             result = false
                         })
                         return
                     end
 
-                    local response, err_message = management.kick(socket_name, msg.name)
+                    local response, err_message = management.kick(socket_name, msg.client)
 
                     if not response then
                         conn:reply(req, {
