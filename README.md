@@ -22,7 +22,7 @@ GET /api/vpnmonitor/servers - retrieve number of running servers and their names
 ```
 
 ```
-GET /api/vpnmonitor/info?server='example' - retrieve information about clients and their information of specific server
+GET /api/vpnmonitor/clients?server='example' - retrieve information about clients and their information of specific server
 ```
 
 ```
@@ -41,5 +41,3 @@ POST /api/vpnmonitor/actions/kick
 -Supports multiple instances of running servers
 
 -Reacts on changes in openvpn configuration file
-
--Creates socket to communicate with the server's management interface

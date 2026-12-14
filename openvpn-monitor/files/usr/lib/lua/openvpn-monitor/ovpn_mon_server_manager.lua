@@ -16,7 +16,7 @@ function Server_manager.init(conn, server_name, socket_name)
 
     conn:add({
         [object_name] = {
-            info = {
+            clients = {
                 function (req, msg)
                     local clients, err_message = management.get_status(socket_name)
 

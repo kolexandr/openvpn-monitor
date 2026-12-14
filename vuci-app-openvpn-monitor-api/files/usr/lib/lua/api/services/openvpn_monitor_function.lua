@@ -3,8 +3,8 @@ local ubus = require('ubus')
 
 local OpenVPN_function = FunctionService:new()
 
--- GET /api/vpnmonitor/info
-function OpenVPN_function:GET_TYPE_info()
+-- GET /api/vpnmonitor/clients
+function OpenVPN_function:GET_TYPE_clients()
 	local server = self.query_parameters.server
 	if type(server)~="string" or not server:match("^[%w_-]+$") then
 		self:add_critical_error(100, "Invalid server name")
@@ -17,7 +17,7 @@ function OpenVPN_function:GET_TYPE_info()
 		return self:ResponseOK({})
 	end
 
-	local response = conn:call("openvpn." .. server, "info", {})
+	local response = conn:call("openvpn." .. server, "clients", {})
 
 	if not response then
 		self:add_critical_error(100, "Server does not exist or is unavailable")
@@ -98,7 +98,7 @@ function OpenVPN_function:Kick()
 		return self:ResponseOK({})
 	end
 
-	return self:ResponseOK({action = response})
+	return self:ResponseOK({action = "success"})
 
 end
 
