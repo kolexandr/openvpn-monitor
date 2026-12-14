@@ -20,20 +20,15 @@ endef
 define Build/Compile
 endef
 
-define Package/openvpn-monitor/compile
-endef
-
 define Package/openvpn-monitor/install
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) ./src/main.lua $(1)/usr/bin/openvpn-monitor
+	$(INSTALL_BIN) ./files/usr/bin/main.lua $(1)/usr/bin/openvpn-monitor
 
 	$(INSTALL_DIR) $(1)/usr/lib/lua/openvpn-monitor
-	$(INSTALL_DATA) ./src/management.lua $(1)/usr/lib/lua/openvpn-monitor/
-	$(INSTALL_DATA) ./src/server_manager.lua $(1)/usr/lib/lua/openvpn-monitor/
-	$(INSTALL_DATA) ./src/parser.lua $(1)/usr/lib/lua/openvpn-monitor/
-
+	$(INSTALL_DATA) ./files/usr/lib/lua/openvpn-monitor/*.lua $(1)/usr/lib/lua/openvpn-monitor/
+	
 	$(INSTALL_DIR) $(1)/etc/init.d
-	$(INSTALL_BIN) ./files/openvpn-monitor.init $(1)/etc/init.d/openvpn-monitor
+	$(INSTALL_BIN) ./files/etc/init.d/openvpn-monitor.init $(1)/etc/init.d/openvpn-monitor
 endef
 
 $(eval $(call BuildPackage,openvpn-monitor))

@@ -3,8 +3,6 @@ local ubus = require('ubus')
 
 local OpenVPN_function = FunctionService:new()
 
-
-
 -- GET /api/vpnmonitor/info
 function OpenVPN_function:GET_TYPE_info()
 	local server = self.query_parameters.server

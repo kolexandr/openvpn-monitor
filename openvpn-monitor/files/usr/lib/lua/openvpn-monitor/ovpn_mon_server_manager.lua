@@ -1,5 +1,5 @@
 local ubus = require("ubus")
-local management = require("openvpn-monitor.management")
+local management = require("openvpn-monitor.ovpn_mon_management")
 
 local Server_manager = {}
 

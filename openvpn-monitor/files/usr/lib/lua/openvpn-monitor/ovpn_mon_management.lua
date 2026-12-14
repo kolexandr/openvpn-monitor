@@ -1,5 +1,5 @@
 local nixio = require("nixio")
-local parser = require("openvpn-monitor.parser")
+local parser = require("openvpn-monitor.ovpn_mon_parser")
 
 local Management = {}
 
