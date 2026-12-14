@@ -34,9 +34,6 @@ define Package/openvpn-monitor/install
 
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/openvpn-monitor.init $(1)/etc/init.d/openvpn-monitor
-
-	$(INSTALL_DIR) $(1)/etc/config
-	$(INSTALL_BIN) ./files/openvpn-monitor.config $(1)/etc/config/openvpn-monitor
 endef
 
 $(eval $(call BuildPackage,openvpn-monitor))

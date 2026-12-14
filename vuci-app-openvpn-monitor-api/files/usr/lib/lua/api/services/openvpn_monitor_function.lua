@@ -86,15 +86,19 @@ function OpenVPN_function:Kick()
 		return self:ResponseOK({})
 	end
 
-	local response = conn:call("openvpn." .. server, "kick", {name = client})
+	local response = conn:call("openvpn." .. server, "kick", {client = client})
+
+	conn:close()
 
 	if not response then
-		conn:close()
 		self:add_critical_error(100, "Server does not exist or is unavailable")
 		return self:ResponseOK({})
 	end
 
-	conn:close()
+	if response.result ~= true then
+		self:add_critical_error(100, "Failed to disconnect from the server")
+		return self:ResponseOK({})
+	end
 
 	return self:ResponseOK({action = response})
 
